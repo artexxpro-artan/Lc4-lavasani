@@ -1,0 +1,26 @@
+http:
+  middlewares:
+    lc4-wp-https-redirect:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+  routers:
+    lc4-wp-http:
+      rule: "Host(`lc4.wordpress.artexx.ir`)"
+      entryPoints: [web]
+      middlewares: [lc4-wp-https-redirect]
+      service: lc4-wp
+
+    lc4-wp-https:
+      rule: "Host(`lc4.wordpress.artexx.ir`)"
+      entryPoints: [websecure]
+      tls:
+        certResolver: le
+      service: lc4-wp
+
+  services:
+    lc4-wp:
+      loadBalancer:
+        servers:
+          - url: "http://lc4-wordpress-nginx:80"
