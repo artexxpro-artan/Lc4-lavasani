@@ -40,9 +40,40 @@ body.lc4-druco-skin .whb-header .wd-nav > li > a:hover {
   color: var(--lc4-primary-dark);
 }
 
-/* Hide old LC4 full-screen hero on homepage; Druco block is injected in PHP */
-body.lc4-druco-skin.home .elementor-location-single > .elementor > .elementor-section:first-child {
+/* Hide broken Elementor homepage layers when using LC4 storefront */
+body.lc4-druco-skin.home .elementor-location-single,
+body.lc4-druco-skin.home .entry-content > .elementor,
+body.lc4-druco-skin.home .elementor-default {
   display: none !important;
+}
+
+body.lc4-druco-skin.home .site-content {
+  padding-top: 12px;
+}
+
+body.lc4-slug-host .whb-top-bar {
+  display: none !important;
+}
+
+.lc4-druco-hero .lc4-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 28px;
+  background: var(--lc4-primary);
+  color: #fff !important;
+  border-radius: var(--lc4-radius);
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+.lc4-druco-hero .lc4-btn:hover {
+  background: var(--lc4-primary-dark);
+}
+
+.lc4-druco-hero h1 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  margin: 0 0 8px;
+  color: var(--lc4-dark);
 }
 
 /* Druco home storefront block */
