@@ -98,6 +98,13 @@ $ctx = stream_context_create([
     'ssl'  => ['verify_peer' => true, 'verify_peer_name' => true],
 ]);
 
+$free = @disk_free_space($root);
+if ($free !== false && $free < 450_000_000) {
+    @unlink($maintenance);
+    lc4_wm_log('ERROR: disk free space too low (~' . number_format((int) $free) . ' bytes). Need ~450MB. Clear backups/temp in cPanel, then retry.');
+    exit(1);
+}
+
 lc4_wm_log('Downloading theme ZIP…');
 $bytes = @file_get_contents($package, false, $ctx);
 if ($bytes === false) {
@@ -118,10 +125,16 @@ if (!class_exists('ZipArchive')) {
 if (is_dir($target)) {
     $stamp = gmdate('Ymd-His');
     $backup = $backup_dir . '/woodmart-before-' . $stamp;
-    lc4_wm_log('Backing up current woodmart to ' . basename($backup));
-    if (!@rename($target, $backup)) {
-        lc4_wm_log('WARN: could not move backup; continuing with rm+extract');
+    $free_after_zip = @disk_free_space($root);
+    if ($free_after_zip !== false && $free_after_zip < 320_000_000) {
+        lc4_wm_log('WARN: low disk — skipping full backup; will replace woodmart in place.');
         lc4_wm_rmdir_recursive($target);
+    } else {
+        lc4_wm_log('Backing up current woodmart to ' . basename($backup));
+        if (!@rename($target, $backup)) {
+            lc4_wm_log('WARN: could not move backup; replacing in place.');
+            lc4_wm_rmdir_recursive($target);
+        }
     }
 }
 

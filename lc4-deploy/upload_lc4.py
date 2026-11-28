@@ -9,20 +9,25 @@ ROOT = Path(__file__).resolve().parent
 REMOTE_PREFIX = {
     "lc4-core-update.php": "/public_html",
     "lc4-activate-theme.php": "/public_html",
+    "lc4-woodmart-update.php": "/public_html",
     "wp-content": "/public_html/wp-content",
 }
 
 FILES = [
     ROOT / "lc4-core-update.php",
     ROOT / "lc4-activate-theme.php",
+    ROOT / "lc4-woodmart-update.php",
     ROOT / "wp-content/mu-plugins/index.php",
     ROOT / "wp-content/mu-plugins/lc4-theme-rollback.php",
+    ROOT / "wp-content/mu-plugins/lc4-deploy-agent.php",
+    ROOT / "wp-content/mu-plugins/lc4-woodmart-update-bridge.php",
     ROOT / "wp-content/lc4-backups/ROLLBACK.txt",
     ROOT / "wp-content/themes/lc4-druco/style.css",
     ROOT / "wp-content/themes/lc4-druco/functions.php",
     ROOT / "wp-content/themes/lc4-druco/index.php",
     ROOT / "wp-content/themes/lc4-druco/README.md",
     ROOT / "wp-content/themes/lc4-druco/assets/druco-skin.css",
+    ROOT / "wp-content/themes/lc4-druco/inc/druco-home.php",
 ]
 
 
