@@ -1,0 +1,57 @@
+/**
+ * Druco-inspired tokens (automotive WooCommerce). Tweak here — parent Woodmart stays intact.
+ * Reference: https://rtlr.ir/230875
+ */
+:root {
+  --lc4-primary: #e1251b;
+  --lc4-primary-dark: #b81d15;
+  --lc4-dark: #12151c;
+  --lc4-dark-2: #1e232d;
+  --lc4-accent: #ffb400;
+  --lc4-radius: 4px;
+}
+
+body.lc4-druco-skin {
+  --wd-primary-color: var(--lc4-primary);
+  --wd-alternative-color: var(--lc4-accent);
+  --btn-accented-bgcolor: var(--lc4-primary);
+  --btn-accented-bgcolor-hover: var(--lc4-primary-dark);
+}
+
+body.lc4-druco-skin .whb-header,
+body.lc4-druco-skin .whb-sticky-shadow {
+  background-color: var(--lc4-dark);
+}
+
+body.lc4-druco-skin .whb-color-light .whb-flex-row {
+  color: #f5f5f5;
+}
+
+body.lc4-druco-skin .woodmart-woocommerce-layered-nav .count,
+body.lc4-druco-skin .amount,
+body.lc4-druco-skin .price {
+  color: var(--lc4-primary);
+  font-weight: 600;
+}
+
+body.lc4-druco-skin .btn.btn-color-primary,
+body.lc4-druco-skin .single_add_to_cart_button,
+body.lc4-druco-skin .checkout-button {
+  background-color: var(--lc4-primary);
+  border-radius: var(--lc4-radius);
+}
+
+body.lc4-druco-skin .btn.btn-color-primary:hover,
+body.lc4-druco-skin .single_add_to_cart_button:hover {
+  background-color: var(--lc4-primary-dark);
+}
+
+body.lc4-druco-skin .woocommerce-message,
+body.lc4-druco-skin .woocommerce-info {
+  border-top-color: var(--lc4-primary);
+}
+
+body.lc4-druco-skin .wd-footer,
+body.lc4-druco-skin footer.footer-container {
+  background-color: var(--lc4-dark-2);
+}
