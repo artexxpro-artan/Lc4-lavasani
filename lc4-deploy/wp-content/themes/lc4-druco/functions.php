@@ -26,7 +26,7 @@ add_action('wp_enqueue_scripts', static function (): void {
         'lc4-druco-style',
         get_stylesheet_uri(),
         ['woodmart-parent-style'],
-        '1.2.0'
+        '1.3.0'
     );
     $skin = get_stylesheet_directory() . '/assets/druco-skin.css';
     if (is_readable($skin)) {
@@ -61,3 +61,17 @@ add_filter('template_include', static function (string $template): string {
     $custom = get_stylesheet_directory() . '/template-lc4-storefront.php';
     return is_readable($custom) ? $custom : $template;
 }, 99);
+
+add_filter('woocommerce_demo_store', static function (string $notice): string {
+    if (function_exists('lc4_is_slug_host') && lc4_is_slug_host()) {
+        return '';
+    }
+    return $notice;
+}, 99);
+
+add_filter('woocommerce_enqueue_styles', static function ($styles) {
+    if (is_front_page() && function_exists('lc4_is_slug_host') && lc4_is_slug_host()) {
+        unset($styles['woocommerce-general'], $styles['woocommerce-layout']);
+    }
+    return $styles;
+});

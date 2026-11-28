@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
 
 get_header();
 ?>
-<div class="site-content lc4-storefront-template">
+<main class="site-content lc4-storefront-template" role="main">
 <?php
 if (function_exists('lc4_druco_render_storefront_html')) {
     echo lc4_druco_render_storefront_html();
@@ -18,6 +18,6 @@ if (function_exists('lc4_druco_render_storefront_html')) {
     echo do_shortcode('[products limit="12" columns="4" orderby="date"]');
 }
 ?>
-</div>
+</main>
 <?php
 get_footer();
