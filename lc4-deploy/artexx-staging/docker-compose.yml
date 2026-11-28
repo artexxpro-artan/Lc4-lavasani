@@ -1,0 +1,48 @@
+# LC4 staging — images already on artexx.ir (no Docker Hub pull)
+services:
+  db:
+    image: mysql:8.4-local
+    container_name: lc4-wordpress-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: lc4_wp
+      MYSQL_USER: lc4_wp
+      MYSQL_PASSWORD: "${LC4_DB_PASS}"
+      MYSQL_ROOT_PASSWORD: "${LC4_DB_ROOT}"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - lc4_db_data:/var/lib/mysql
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile.php
+    image: lc4-wordpress-php:local
+    container_name: lc4-wordpress-php
+    restart: unless-stopped
+    depends_on:
+      - db
+    volumes:
+      - ./site:/var/www/html
+      - ./backups:/backups
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: lc4-wordpress-nginx
+    restart: unless-stopped
+    depends_on:
+      - php
+    volumes:
+      - ./site:/var/www/html:ro
+      - ./nginx-default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - default
+      - traefik-public
+
+networks:
+  default:
+  traefik-public:
+    external: true
+
+volumes:
+  lc4_db_data:

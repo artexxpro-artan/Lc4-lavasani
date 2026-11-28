@@ -1,0 +1,8 @@
+LC4 Theme rollback snapshot
+============================
+Created: 2026-11-28
+Previous active theme: woodmart (parent + stylesheet)
+New theme slug: lc4-druco (Woodmart child, Druco skin)
+
+Rollback via wp-admin notice or switch back to Woodmart in Appearance → Themes.
+WordPress core target after update: 7.1.5
